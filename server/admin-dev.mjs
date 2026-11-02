@@ -149,7 +149,7 @@ export function adminDevApi({ root }) {
         if (needAuth()) return;
         {
           const s = readJson('settings.json', {});
-          return send(res, 200, { ok: true, telegramChatId: s.telegramChatId || '', webhookUrl: s.webhookUrl || '', hasBotToken: Boolean(s.telegramBotToken) });
+          return send(res, 200, { ok: true, telegramChatId: s.telegramChatId || '', webhookUrl: s.webhookUrl || '', diagnosticWebhookUrl: s.diagnosticWebhookUrl || '', hasBotToken: Boolean(s.telegramBotToken) });
         }
       case 'settings-save': {
         if (!isPost || needAuth() || needCsrf()) return;
@@ -159,6 +159,7 @@ export function adminDevApi({ root }) {
         if (data.clearBotToken) s.telegramBotToken = '';
         s.telegramChatId = data.telegramChatId || '';
         s.webhookUrl = data.webhookUrl || '';
+        s.diagnosticWebhookUrl = data.diagnosticWebhookUrl || '';
         writeJson('settings.json', s);
         return send(res, 200, { ok: true });
       }

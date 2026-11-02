@@ -47,6 +47,7 @@ export interface Backup {
 export interface ServerSettings {
   telegramChatId: string;
   webhookUrl: string;
+  diagnosticWebhookUrl: string;
   hasBotToken: boolean;
 }
 
@@ -63,7 +64,7 @@ export const api = {
   template: () => request<{ template: string }>('template').then((r) => r.template),
   publish: (files: Record<string, string>, content: unknown) => post<{ publishedAt: string }>('publish', { files, content }),
   settings: () => request<ServerSettings>('settings'),
-  saveSettings: (data: { telegramBotToken?: string; clearBotToken?: boolean; telegramChatId: string; webhookUrl: string }) =>
+  saveSettings: (data: { telegramBotToken?: string; clearBotToken?: boolean; telegramChatId: string; webhookUrl: string; diagnosticWebhookUrl: string }) =>
     post('settings-save', data),
   upload: (file: Blob, name: string) => {
     const form = new FormData();

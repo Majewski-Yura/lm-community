@@ -262,7 +262,7 @@ function SettingsView() {
           e.preventDefault();
           setMessage('');
           try {
-            await api.saveSettings({ telegramBotToken: token, telegramChatId: settings.telegramChatId, webhookUrl: settings.webhookUrl });
+            await api.saveSettings({ telegramBotToken: token, telegramChatId: settings.telegramChatId, webhookUrl: settings.webhookUrl, diagnosticWebhookUrl: settings.diagnosticWebhookUrl ?? '' });
             setToken('');
             setSettings(await api.settings());
             setMessage('Сохранено');
@@ -284,6 +284,13 @@ function SettingsView() {
         <label className="block">
           <span className="text-[13px] font-semibold">Вебхук (необязательно)</span>
           <input value={settings.webhookUrl} onChange={(e) => setSettings({ ...settings, webhookUrl: e.target.value })} placeholder="https://…" className={input} />
+        </label>
+        <label className="block">
+          <span className="text-[13px] font-semibold">Вебхук диагностики (Albato)</span>
+          <span className="block text-[12px] text-[#1d1b19]/55 leading-[1.4] mt-0.5">
+            Сюда уходят только ответы диагностики — в том же виде, как их отправляла Tilda (те же поля, formid и formname). Вставьте адрес вебхука из Albato, который раньше стоял в Tilda.
+          </span>
+          <input value={settings.diagnosticWebhookUrl ?? ''} onChange={(e) => setSettings({ ...settings, diagnosticWebhookUrl: e.target.value })} placeholder="https://…" className={input} />
         </label>
         <button className="rounded-[10px] bg-[#1d1b19] text-white px-4 py-2 font-semibold cursor-pointer">Сохранить</button>
         {message && <div className="text-[13px]">{message}</div>}

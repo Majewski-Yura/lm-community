@@ -82,7 +82,7 @@ export const DiagnosticPage: React.FC<DiagnosticPageProps> = (props) => {
   const fields = useMemo<FormField[]>(() => {
     if (!status) return [];
     const list: FormField[] = [{ name: 'status', label: 'Статус участия', value: status.label }];
-    if (tgId) list.push({ name: 'tg_id', label: 'Telegram ID', value: tgId });
+    list.push({ name: 'tg_id', label: 'Telegram ID', value: tgId });
     status.blocks.forEach((block, bi) =>
       block.questions.forEach((q) =>
         list.push({ name: q.name, label: `Блок ${bi + 1}. ${block.title}: ${q.text}`, value: String(scores[q.name] ?? '') })

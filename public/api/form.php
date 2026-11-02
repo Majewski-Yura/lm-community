@@ -16,6 +16,8 @@ const FORM_TELEGRAM_LIMIT = 4000;
 const FORMS = [
     'diagnostic' => [
         'title' => 'Диагностическая карта участника',
+        // Как форма называлась на Tilda: по этим formid и formname Albato узнаёт «Диагностику»
+        'tilda' => ['formid' => 'form2454185661', 'formname' => 'Диагностика'],
         'field' => '/^(status|tg_id|block[1-6]_(owner|doctor|manager|ceo)_question[1-3]|open_manager_question[1-3])$/',
     ],
     'anketa' => [
@@ -34,7 +36,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 
 $settings = lm_settings();
 $hasTelegram = $settings['telegramBotToken'] !== '' && $settings['telegramChatId'] !== '';
-if (!$hasTelegram && $settings['webhookUrl'] === '') {
+if (!$hasTelegram && $settings['webhookUrl'] === '' && $settings['diagnosticWebhookUrl'] === '') {
     lm_error('Приём форм не настроен на сервере', 503);
 }
 
@@ -156,6 +158,28 @@ if ($settings['webhookUrl'] !== '') {
     $status = form_post($settings['webhookUrl'], $body, 'application/x-www-form-urlencoded');
     if ($status < 200 || $status >= 300) {
         error_log('[lm-form] Вебхук ответил ' . $status);
+        $failed = true;
+    }
+}
+
+// Диагностика — в отдельный вебхук ровно в том виде, как её отправляла Tilda:
+// те же имена полей, formid, formname и tranid, а tg_id передаётся всегда, даже пустой.
+if ($formId === 'diagnostic' && $settings['diagnosticWebhookUrl'] !== '') {
+    $params = [];
+    $hasTgId = false;
+    foreach ($fields as $f) {
+        $params[$f['name']] = $f['value'];
+        $hasTgId = $hasTgId || $f['name'] === 'tg_id';
+    }
+    if (!$hasTgId) {
+        $params['tg_id'] = '';
+    }
+    $params['formid'] = $form['tilda']['formid'];
+    $params['formname'] = $form['tilda']['formname'];
+    $params['tranid'] = random_int(1000000, 9999999) . ':' . random_int(1000000000, 9999999999);
+    $status = form_post($settings['diagnosticWebhookUrl'], http_build_query($params), 'application/x-www-form-urlencoded');
+    if ($status < 200 || $status >= 300) {
+        error_log('[lm-form] Вебхук диагностики ответил ' . $status);
         $failed = true;
     }
 }

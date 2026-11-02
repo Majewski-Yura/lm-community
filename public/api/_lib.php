@@ -141,5 +141,7 @@ function lm_settings(): array
         'telegramBotToken' => (string) ($settings['telegramBotToken'] ?? ''),
         'telegramChatId' => (string) ($settings['telegramChatId'] ?? ''),
         'webhookUrl' => (string) ($settings['webhookUrl'] ?? ''),
+        // Отдельный вебхук для диагностики: ответы уходят в формате Tilda (Albato → Google Sheets → BotHelp)
+        'diagnosticWebhookUrl' => (string) ($settings['diagnosticWebhookUrl'] ?? ''),
     ];
 }

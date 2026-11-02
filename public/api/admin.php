@@ -134,6 +134,7 @@ try {
                 'ok' => true,
                 'telegramChatId' => $settings['telegramChatId'],
                 'webhookUrl' => $settings['webhookUrl'],
+                'diagnosticWebhookUrl' => $settings['diagnosticWebhookUrl'],
                 // Сам токен в браузер не отдаём
                 'hasBotToken' => $settings['telegramBotToken'] !== '',
             ]);
@@ -161,6 +162,11 @@ try {
                 lm_error('Адрес вебхука должен начинаться с https://');
             }
             $settings['webhookUrl'] = $webhook;
+            $diagnosticWebhook = trim((string) ($data['diagnosticWebhookUrl'] ?? ''));
+            if ($diagnosticWebhook !== '' && !preg_match('#^https://#i', $diagnosticWebhook)) {
+                lm_error('Адрес вебхука диагностики должен начинаться с https://');
+            }
+            $settings['diagnosticWebhookUrl'] = $diagnosticWebhook;
             lm_write_json(lm_private_path('settings.json'), $settings);
             lm_json(['ok' => true]);
             break;
