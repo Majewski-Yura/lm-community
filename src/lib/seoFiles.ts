@@ -9,7 +9,6 @@ import { markdownToPlain } from '../components/Markdown';
 
 // Всё, что видят поисковики и ИИ-ассистенты помимо самой разметки страницы:
 // теги <head>, sitemap.xml, robots.txt и llms.txt. Используется при сборке (scripts/prerender.mjs)
-// и при публикации из админки — так обе дороги дают одинаковый результат.
 
 const plain = (s: string) => s.replace(/ /g, ' ');
 
@@ -86,7 +85,6 @@ ${urls.join('\n')}
 export function robotsTxt(): string {
   return `User-agent: *
 Allow: /
-Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
 
@@ -167,10 +165,11 @@ export function llmsFullTxt(): string {
   const list = (items: string[]) => items.map((i) => `- ${plain(i)}`).join('\n');
   return [
     `# ${SITE_NAME}\n\n> ${plain(C.seo.description)}\n\nСайт: ${SITE_URL}\nВступить в сообщество: ${C.links.join}\n`,
-    section(C.who.title, `${plain(C.who.lead)}\n\n${list([...WHO_ROLES])}\n\n${plain(C.who.cardTitle)} ${plain(C.who.cardText)} ${plain(C.who.cardAccent)}`),
+    section(C.who.title, `${plain(C.who.lead)}\n\n${list([...WHO_ROLES])}\n\n${plain(C.who.cardText)} ${plain(C.who.cardAccent)}`),
+    section(C.stats.title, C.stats.items.map((item) => `- ${plain(item.value)} ${plain(item.label)}. ${plain(item.description)}`).join('\n')),
     section(C.canDo.title, C.canDo.items.map((i) => `### ${plain(i.title)}\n${plain(i.text)}`).join('\n\n')),
-    section(C.communityHas.title, C.communityHas.items.map((i) => `### ${plain(i.title)} (${plain(i.frequency)})\n${plain(i.description)}`).join('\n\n')),
-    section(C.communityExtra.title, C.communityExtra.items.map((i) => `### ${plain(i.title)} (${plain(i.frequency)})\n${plain(i.description)}`).join('\n\n')),
+    section(C.communityHas.title, C.communityHas.items.map((i) => `### ${plain(i.title)}${i.frequency ? ` (${plain(i.frequency)})` : ''}\n${plain(i.description)}`).join('\n\n')),
+    section(C.communityExtra.title, C.communityExtra.items.map((i) => `### ${plain(i.title)}${i.frequency ? ` (${plain(i.frequency)})` : ''}\n${plain(i.description)}`).join('\n\n')),
     section(
       C.tariff.title,
       `${plain(C.tariff.badge)}: ${C.tariff.price ? `${plain(C.tariff.price)} ${plain(C.tariff.period)}` : 'цена уточняется'}. ${plain(C.tariff.promoNote)}.\n\n${plain(C.tariff.description)}\n\n${plain(C.tariff.featuresTitle)}:\n${list(C.tariff.features)}`,

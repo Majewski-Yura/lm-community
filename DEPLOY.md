@@ -90,6 +90,8 @@ vercel
 2. Подключитесь к файловому менеджеру хостинга (или через FTP / SFTP).
 3. Загрузите содержимое папки `dist/` (файл `index.html` и сопутствующие файлы) в корневую директорию сайта (обычно `public_html/` или `httpdocs/`).
 
+Для форм на PHP создайте на хостинге файл `private/settings.json`. В нём используются ключи `telegramBotToken`, `telegramChatId`, `webhookUrl` и `diagnosticWebhookUrl`. При обновлении сохраните действующий `private/settings.json` и удалите с хостинга прежнюю папку `admin/` и файлы `api/admin.php`, `api/preview.php`, `private/template.html` и `private/content.json`.
+
 ---
 
 ## Вариант 5. Docker / VPS (Ubuntu / Debian + Nginx / CapRover / Dokku / Railway)

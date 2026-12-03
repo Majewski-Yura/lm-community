@@ -2,7 +2,7 @@ import { withBase } from '../lib/base';
 import { C, img } from '../content/store';
 import { DEFAULT_ICONS } from '../lib/siteIcons';
 
-// Тексты, люди, календарь и фото меняются в админке и лежат в src/content/content.json.
+// Тексты, люди, календарь и фото лежат в src/content/content.json.
 // Здесь — приведение их к виду, который ждут компоненты, и служебные картинки оформления.
 
 export interface PersonCard {
@@ -20,6 +20,7 @@ export interface Testimonial {
 export interface CanDoItem {
   title: string;
   text: string;
+  icon: string;
 }
 
 export interface FeatureCard {
@@ -60,6 +61,7 @@ export interface ValueItem {
   num: string;
   title: string;
   description: string;
+  icon: string;
 }
 
 export interface EcosystemProject {
@@ -75,12 +77,12 @@ export const JOIN_URL = C.links.join;
 /** Видео от Людмилы Морозовой. Поддерживает Rutube, VK Видео, YouTube или прямой MP4. */
 export const INTRO_VIDEO_EMBED_URL: string = C.video.embedUrl;
 
-/** Картинки оформления (логотипы, линии, иконки) — не меняются в админке. */
+/** Картинки оформления: логотипы, линии, иконки. */
 export const ASSETS = {
   headerLogo: img(C.brand?.logo) ?? withBase('/images/logo-yellow.svg'),
   footerLogo: img(C.brand?.footerLogo) ?? withBase('/images/d8d0282b.svg'),
   heroWordmark: img(C.brand?.wordmark) ?? withBase('/images/0753a3e6.svg'),
-  heroCrowdPhoto: img(C.hero.photo) ?? withBase('/images/hero-community.webp'),
+  heroCrowdPhoto: img(C.hero.photo) ?? withBase('/images/hero-community-audience.webp'),
   videoPoster: img(C.video.poster) ?? withBase('/images/morozova-video.webp'),
   lineSand: withBase('/images/c8392eea.svg'),
   lineDark: withBase('/images/82667fb3.svg'),
@@ -102,14 +104,14 @@ export const ASSETS = {
 
 export const NAV_LINKS = [
   { label: 'Для\u00A0кого', href: '#dlyakogo' },
-  { label: 'Участники', href: '#uchastniki' },
-  { label: 'Отзывы', href: '#otzyvy' },
+  { label: 'Ценности', href: '#cennosti' },
   { label: 'Эксперты', href: '#eksperty' },
   { label: 'Календарь', href: '#kalendar' },
   { label: 'Как\u00A0это\u00A0работает', href: '#kakrabotaet' },
-  { label: 'Основатели', href: '#osnovateli' },
+  { label: 'Участники', href: '#uchastniki' },
+  { label: 'Отзывы', href: '#otzyvy' },
   { label: 'Тариф', href: '#tarifi' },
-  { label: 'Ценности', href: '#cennosti' },
+  { label: 'Основатели', href: '#osnovateli' },
   // Блог — в меню, только когда есть опубликованные записи
   ...(C.blog.posts.some((p) => p.published) ? [{ label: 'Блог', href: '#blog' }] : []),
 ];

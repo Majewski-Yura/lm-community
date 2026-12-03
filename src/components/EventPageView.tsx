@@ -26,7 +26,7 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className }) => (
   </svg>
 );
 
-/** Затемнение фото: процент из админки (по умолчанию 75), сверху на 15 пунктов сильнее. */
+/** Затемнение фото: процент из настроек страницы (по умолчанию 75), сверху на 15 пунктов сильнее. */
 function overlay(dim?: number): string {
   const d = Math.min(95, Math.max(0, Number.isFinite(dim) ? Number(dim) : 75)) / 100;
   return `linear-gradient(to bottom, rgba(0,0,0,${Math.min(0.95, d + 0.15).toFixed(2)}), rgba(0,0,0,${d.toFixed(2)}))`;
@@ -82,7 +82,7 @@ export const EventPageView: React.FC<EventPageViewProps> = ({ slug, onNavigateAn
         {event.cover && (
           <img src={event.cover} alt="" aria-hidden="true" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         )}
-        {/* Затемнение настраивается в админке; сверху чуть сильнее, как на Tilda */}
+        {/* Затемнение немного сильнее в верхней части фото */}
         <div aria-hidden="true" className="absolute inset-0" style={{ background: overlay(event.dim) }} />
 
         <div

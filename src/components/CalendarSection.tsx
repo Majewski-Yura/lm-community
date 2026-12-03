@@ -153,8 +153,8 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ onNavigateAnch
                       className={`${cardClass} cursor-pointer transition-colors ${highlight ? 'hover:bg-[#962630]' : 'hover:bg-[#f9cd60]'}`}
                     >
                       {dayRow}
-                      <span className="mt-3 text-[13px] lg:text-[14px] font-medium leading-[1.3] line-clamp-6 hyphens-auto lg:hyphens-manual break-words">{ev.title}</span>
-                      <span className="mt-auto pt-3 flex items-center justify-between gap-2">
+                      <span className="mt-3 text-[13px] lg:text-[14px] font-medium leading-[1.3] line-clamp-6 hyphens-auto lg:hyphens-manual break-words">{ev.shortTitle ?? ev.title}</span>
+                      <span className="mt-auto pt-3 flex flex-wrap items-center justify-between gap-2">
                         <span className="text-[13px] lg:text-[14px] leading-none">{ev.time}</span>
                         <PlaceTag place={ev.place} />
                       </span>
@@ -174,8 +174,8 @@ export const CalendarSection: React.FC<CalendarSectionProps> = ({ onNavigateAnch
                           onClick={() => setActive(ev)}
                           className="text-left rounded-[8px] -mx-1.5 px-1.5 py-1 cursor-pointer transition-colors hover:bg-[#f9cd60]"
                         >
-                          <span className="block text-[12px] lg:text-[13px] font-medium leading-[1.3] line-clamp-4 hyphens-auto lg:hyphens-manual break-words">{ev.title}</span>
-                          <span className="mt-1 flex items-center justify-between gap-2">
+                          <span className="block text-[12px] lg:text-[13px] font-medium leading-[1.3] line-clamp-4 hyphens-auto lg:hyphens-manual break-words">{ev.shortTitle ?? ev.title}</span>
+                          <span className="mt-1 flex flex-wrap items-center justify-between gap-2">
                             <span className="text-[12px] leading-none">{ev.time}</span>
                             <PlaceTag place={ev.place} />
                           </span>

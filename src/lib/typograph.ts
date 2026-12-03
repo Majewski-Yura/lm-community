@@ -27,7 +27,7 @@ export function typograph(text: string): string {
   return out;
 }
 
-/** typograph для всех строк объекта (содержимое сайта из админки). */
+/** typograph для всех строк объекта. */
 export function typographDeep<T>(value: T): T {
   if (typeof value === 'string') return typograph(value) as T;
   if (Array.isArray(value)) return value.map(typographDeep) as T;

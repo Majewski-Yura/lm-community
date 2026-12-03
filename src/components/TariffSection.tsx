@@ -38,7 +38,7 @@ export const TariffSection: React.FC = () => {
               </div>
               <p className="mt-3 text-[#f9cd60] text-[13px] leading-[1.4]">{t.promoNote}</p>
               <p className="mt-6 text-white/80 text-[15px] leading-[1.6]">{t.description}</p>
-              <JoinButton href={JOIN_URL} external variant="gold" className="mt-8 lg:mt-auto self-stretch sm:self-start min-w-0 sm:min-w-[270px] whitespace-nowrap px-4! sm:px-9!" />
+              <JoinButton href={JOIN_URL} external variant="gold" label="Стать участником" className="mt-8 lg:mt-auto self-stretch sm:self-start min-w-0 sm:min-w-[270px] whitespace-nowrap px-4! sm:px-9!" />
             </div>
 
             <div className="p-6 pt-0 sm:p-10 sm:pt-0 lg:p-12">

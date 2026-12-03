@@ -27,12 +27,10 @@ const ShowAllButton: React.FC<{ onClick: () => void; tone: 'light' | 'white' }> 
   </button>
 );
 
-export const PeopleSections: React.FC = () => {
+export const ParticipantsSection: React.FC = () => {
   const [allParticipants, setAllParticipants] = useState(false);
 
   return (
-  <>
-    {/* 5. УЧАСТНИКИ */}
     <section id="uchastniki" className="bg-[#eee6d7] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
         <div className="max-w-[1240px] mx-auto">
@@ -68,108 +66,110 @@ export const PeopleSections: React.FC = () => {
         </div>
       </div>
     </section>
-
-    {/* 6. ОБРАТНАЯ СВЯЗЬ */}
-    <section id="otzyvy" className="bg-[#3c3836] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-        <div className="max-w-[1240px] mx-auto">
-          <Eyebrow line={ASSETS.lineSand} label={C.testimonials.eyebrow} color="#dec69a" />
-          <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-            {C.testimonials.title}
-          </h2>
-
-          <MobileSwiper tone="dark" className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-1 md:grid-cols-2 sm:gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <figure key={t.name} className="rounded-[16px] bg-white p-7 sm:p-9 flex flex-col justify-between">
-                <div>
-                  <Quote className="w-8 h-8 text-[#d28802]" />
-                  <blockquote className="mt-4 font-headline text-[#020201] text-[18px] sm:text-[20px] font-medium leading-[1.45]">
-                    «{t.quote}»
-                  </blockquote>
-                </div>
-                <figcaption className="mt-7 pt-5 border-t border-[#1a1612]/10 flex items-center gap-4">
-                  <Avatar name={t.name} photo={participantPhoto(t.name)} index={i + 1} size={48} />
-                  <div>
-                    <div className="text-[#020201] text-[15px] font-semibold">{t.name}</div>
-                    <div className="text-[#8c4503] text-[12px] leading-[1.4] mt-0.5">{t.position}</div>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
-          </MobileSwiper>
-        </div>
-      </div>
-    </section>
-
-    {/* 7. ЧТО МОЖНО СДЕЛАТЬ В СООБЩЕСТВЕ */}
-    <section id="zachem" className="bg-[#020201] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-        <div className="max-w-[1240px] mx-auto">
-          <Eyebrow line={ASSETS.lineSand} label={C.canDo.eyebrow} color="#dec69a" />
-          <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-            {C.canDo.title}
-          </h2>
-
-          <MobileSwiper tone="dark" className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
-            {CAN_DO.map((item, i) => {
-              const accent = i === CAN_DO.length - 1;
-              return (
-              <article
-                key={item.title}
-                className={`rounded-[16px] p-7 sm:p-8 flex flex-col ${
-                  i === CAN_DO.length - 1 ? 'bg-[#f9cd60] md:col-span-2 lg:col-span-1' : 'bg-white'
-                }`}
-              >
-                <span className={`w-12 h-12 rounded-[12px] flex items-center justify-center ${accent ? 'bg-[#020201]/[0.08]' : 'bg-[#eee6d7]'}`}>
-                  <SiteIcon
-                    name={(item as { icon?: string }).icon}
-                    fallback={DEFAULT_ICONS.canDo[i % DEFAULT_ICONS.canDo.length]}
-                    className={`w-6 h-6 ${accent ? 'text-[#020201]/80' : 'text-[#d28802]'}`}
-                  />
-                </span>
-                <h3 className="mt-5 font-headline text-[#020201] text-[20px] font-semibold leading-[1.3]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-[#3c3836] text-[14px] leading-[1.6]">{item.text}</p>
-              </article>
-              );
-            })}
-          </MobileSwiper>
-        </div>
-      </div>
-    </section>
-
-    {/* 8. ЭКСПЕРТЫ */}
-    <section id="eksperty" className="bg-white py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-        <div className="max-w-[1240px] mx-auto">
-          <Eyebrow line={ASSETS.lineGoldAmber} label={C.experts.eyebrow} color="#d28802" />
-          <h2 className="mt-4 font-headline text-[#020201] text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-            {C.experts.title}
-          </h2>
-
-          <MobileSwiper className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-            {EXPERTS.map((ex, i) => (
-              <article
-                key={ex.name + i}
-                className="rounded-[16px] border border-[#1a1612]/[0.08] bg-[#faf7f1] p-6 flex flex-col"
-              >
-                <Avatar name={ex.name} photo={ex.photo} index={i} size={72} />
-                <h3 className="mt-5 font-headline text-[#020201] text-[18px] font-semibold leading-[1.3]">{ex.name}</h3>
-                <p className="mt-2 text-[#3c3836] text-[13px] leading-[1.55]">{ex.position}</p>
-              </article>
-            ))}
-          </MobileSwiper>
-
-          <div className="mt-8 rounded-[16px] bg-[#f9cd60] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span className="font-headline text-[#020201] text-[22px] sm:text-[26px] font-semibold">{C.experts.moreTitle}</span>
-            <span className="text-[#020201] text-[15px] max-w-[460px]">
-              {C.experts.moreText}
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </>
   );
 };
+
+export const TestimonialsSection: React.FC = () => (
+  <section id="otzyvy" className="bg-[#3c3836] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
+      <div className="max-w-[1240px] mx-auto">
+        <Eyebrow line={ASSETS.lineSand} label={C.testimonials.eyebrow} color="#dec69a" />
+        <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+          {C.testimonials.title}
+        </h2>
+
+        <MobileSwiper tone="dark" className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-1 md:grid-cols-2 sm:gap-6">
+          {TESTIMONIALS.map((t, i) => (
+            <figure key={t.name} className="rounded-[16px] bg-white p-7 sm:p-9 flex flex-col justify-between">
+              <div>
+                <Quote className="w-8 h-8 text-[#d28802]" />
+                <blockquote className="mt-4 font-headline text-[#020201] text-[18px] sm:text-[20px] font-medium leading-[1.45]">
+                  «{t.quote}»
+                </blockquote>
+              </div>
+              <figcaption className="mt-7 pt-5 border-t border-[#1a1612]/10 flex items-center gap-4">
+                <Avatar name={t.name} photo={participantPhoto(t.name)} index={i + 1} size={48} />
+                <div>
+                  <div className="text-[#020201] text-[15px] font-semibold">{t.name}</div>
+                  <div className="text-[#8c4503] text-[12px] leading-[1.4] mt-0.5">{t.position}</div>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </MobileSwiper>
+      </div>
+    </div>
+  </section>
+);
+
+export const BenefitsSection: React.FC = () => (
+  <section id="zachem" className="bg-[#020201] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
+      <div className="max-w-[1240px] mx-auto">
+        <Eyebrow line={ASSETS.lineSand} label={C.canDo.eyebrow} color="#dec69a" />
+        <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+          {C.canDo.title}
+        </h2>
+
+        <MobileSwiper tone="dark" className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+          {CAN_DO.map((item, i) => {
+            const accent = i === CAN_DO.length - 1;
+            return (
+            <article
+              key={item.title}
+              className={`rounded-[16px] p-7 sm:p-8 flex flex-col ${
+                accent ? 'bg-[#f9cd60]' : 'bg-white'
+              }`}
+            >
+              <span className={`w-12 h-12 rounded-[12px] flex items-center justify-center ${accent ? 'bg-[#020201]/[0.08]' : 'bg-[#eee6d7]'}`}>
+                <SiteIcon
+                  name={item.icon}
+                  fallback={DEFAULT_ICONS.canDo[i % DEFAULT_ICONS.canDo.length]}
+                  className={`w-6 h-6 ${accent ? 'text-[#020201]/80' : 'text-[#d28802]'}`}
+                />
+              </span>
+              <h3 className="mt-5 font-headline text-[#020201] text-[20px] font-semibold leading-[1.3]">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-[#3c3836] text-[14px] leading-[1.6]">{item.text}</p>
+            </article>
+            );
+          })}
+        </MobileSwiper>
+      </div>
+    </div>
+  </section>
+);
+
+export const ExpertsSection: React.FC = () => (
+  <section id="eksperty" className="bg-white py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
+    <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
+      <div className="max-w-[1240px] mx-auto">
+        <Eyebrow line={ASSETS.lineGoldAmber} label={C.experts.eyebrow} color="#d28802" />
+        <h2 className="mt-4 font-headline text-[#020201] text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+          {C.experts.title}
+        </h2>
+
+        <MobileSwiper className="mt-7 sm:mt-10 lg:mt-[56px] sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
+          {EXPERTS.map((ex, i) => (
+            <article
+              key={ex.name + i}
+              className="rounded-[16px] border border-[#1a1612]/[0.08] bg-[#faf7f1] p-6 flex flex-col"
+            >
+              <Avatar name={ex.name} photo={ex.photo} index={i} size={72} />
+              <h3 className="mt-5 font-headline text-[#020201] text-[18px] font-semibold leading-[1.3]">{ex.name}</h3>
+              <p className="mt-2 text-[#3c3836] text-[13px] leading-[1.55]">{ex.position}</p>
+            </article>
+          ))}
+        </MobileSwiper>
+
+        <div className="mt-8 rounded-[16px] bg-[#f9cd60] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span className="font-headline text-[#020201] text-[22px] sm:text-[26px] font-semibold">{C.experts.moreTitle}</span>
+          <span className="text-[#020201] text-[15px] max-w-[460px]">
+            {C.experts.moreText}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+);

@@ -11,7 +11,6 @@ import {
   type SocialLink,
 } from '../data/siteContent';
 import { Eyebrow, MobileSwiper } from './ui';
-import { TariffSection } from './TariffSection';
 
 const VkIcon: React.FC<{ className?: string }> = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -55,9 +54,11 @@ const FeatureCardView: React.FC<{ item: FeatureCard; dark?: boolean }> = ({ item
         <h3 className={`${item.photo ? '' : 'mt-5 '}font-headline text-[#020201] text-[19px] font-semibold leading-[1.3]`}>{item.title}</h3>
         <p className="mt-3 text-[#3c3836] text-[14px] leading-[1.6]">{item.description}</p>
       </div>
-      <span className="self-start rounded-[4px] bg-[#f9cd60] px-3 py-1 text-[#020201] text-[12px] sm:text-[10px] font-bold tracking-[1.2px] uppercase">
-        {item.frequency}
-      </span>
+      {item.frequency && (
+        <span className="self-start rounded-[4px] bg-[#f9cd60] px-3 py-1 text-[#020201] text-[12px] sm:text-[10px] font-bold tracking-[1.2px] uppercase">
+          {item.frequency}
+        </span>
+      )}
     </div>
   </article>
 );
@@ -96,7 +97,7 @@ const FeatureGrid: React.FC<{ items: FeatureCard[]; dark?: boolean }> = ({ items
                 <img src={item.icon} alt="" className="w-5 h-5 shrink-0" />
                 <span className="flex-1">
                   <span className="block font-headline text-[#020201] text-[16px] font-semibold leading-[1.3]">{item.title}</span>
-                  <span className="block mt-0.5 text-[#8c4503] text-[12px] leading-[1.3]">{item.frequency}</span>
+                  {item.frequency && <span className="block mt-0.5 text-[#8c4503] text-[12px] leading-[1.3]">{item.frequency}</span>}
                 </span>
                 <ChevronDown className={`w-5 h-5 shrink-0 text-[#020201]/50 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
@@ -119,11 +120,45 @@ const FeatureGrid: React.FC<{ items: FeatureCard[]; dark?: boolean }> = ({ items
   );
 };
 
-export const CommunitySections: React.FC = () => {
+export const CommunitySections: React.FC = () => (
+  <>
+    {/* 9. ЧТО ЕСТЬ В СООБЩЕСТВЕ? */}
+    <section id="kakrabotaet" className="relative bg-[#020201] py-12 sm:py-[72px] lg:py-[100px] overflow-hidden scroll-mt-20">
+      <img
+        src={ASSETS.ecosystemRingsSvg}
+        alt=""
+        loading="lazy"
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute top-0 right-[-160px] lg:right-0 w-[560px] lg:w-[799px] h-auto opacity-80"
+      />
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-5">
+        <div className="max-w-[1240px] mx-auto">
+          <Eyebrow line={ASSETS.lineSand} label={C.communityHas.eyebrow} color="#dec69a" />
+          <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+            {C.communityHas.title}
+          </h2>
+          <FeatureGrid items={COMMUNITY_HAS} dark />
+        </div>
+      </div>
+    </section>
+
+    {/* 10. ЧТО ЕЩЁ У НАС ЕСТЬ? */}
+    <section className="bg-[#eee6d7] py-12 sm:py-[72px] lg:py-[100px]">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
+        <div className="max-w-[1240px] mx-auto">
+          <Eyebrow line={ASSETS.lineGoldAmber} label={C.communityExtra.eyebrow} color="#d28802" />
+          <h2 className="mt-4 font-headline text-[#020201] text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+            {C.communityExtra.title}
+          </h2>
+          <FeatureGrid items={COMMUNITY_EXTRA} />
+        </div>
+      </div>
+    </section>
+  </>
+);
+
+export const GallerySection: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [activeFounder, setActiveFounder] = useState(0);
-  const [founderSwitched, setFounderSwitched] = useState(false);
-  const [founderExpanded, setFounderExpanded] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -139,43 +174,8 @@ export const CommunitySections: React.FC = () => {
 
   return (
     <>
-      {/* 9. ЧТО ЕСТЬ В СООБЩЕСТВЕ? */}
-      <section id="kakrabotaet" className="relative bg-[#020201] py-12 sm:py-[72px] lg:py-[100px] overflow-hidden scroll-mt-20">
-        <img
-          src={ASSETS.ecosystemRingsSvg}
-          alt=""
-          loading="lazy"
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute top-0 right-[-160px] lg:right-0 w-[560px] lg:w-[799px] h-auto opacity-80"
-        />
-        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-5">
-          <div className="max-w-[1240px] mx-auto">
-            <Eyebrow line={ASSETS.lineSand} label={C.communityHas.eyebrow} color="#dec69a" />
-            <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-              {C.communityHas.title}
-            </h2>
-            <FeatureGrid items={COMMUNITY_HAS} dark />
-          </div>
-        </div>
-      </section>
-
-      {/* 10. ЧТО ЕЩЁ У НАС ЕСТЬ? */}
-      <section className="bg-[#eee6d7] py-12 sm:py-[72px] lg:py-[100px]">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-          <div className="max-w-[1240px] mx-auto">
-            <Eyebrow line={ASSETS.lineGoldAmber} label={C.communityExtra.eyebrow} color="#d28802" />
-            <h2 className="mt-4 font-headline text-[#020201] text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-              {C.communityExtra.title}
-            </h2>
-            <FeatureGrid items={COMMUNITY_EXTRA} />
-          </div>
-        </div>
-      </section>
-
-      <TariffSection />
-
       {/* ФОТОГАЛЕРЕЯ */}
-      <section aria-label="Фотогалерея встреч сообщества" className="bg-[#eee6d7] py-10 sm:py-0">
+      <section id="galereya" aria-label="Фотогалерея встреч сообщества" className="bg-[#eee6d7] py-10 sm:py-0 scroll-mt-20">
         <MobileSwiper bleed={false} className="w-full sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-0 sm:px-0 [&>*]:rounded-[12px] sm:[&>*]:rounded-none">
           {GALLERY_PHOTOS.map((photo, index) => (
             <button
@@ -228,86 +228,93 @@ export const CommunitySections: React.FC = () => {
           </button>
         </div>
       )}
+    </>
+  );
+};
 
-      {/* 11. КТО СТОИТ ЗА ПРОЕКТОМ? */}
-      <section id="osnovateli" className="bg-[#3c3836] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-          <div className="max-w-[1240px] mx-auto">
-            <Eyebrow line={ASSETS.lineFounders} label={C.founders.eyebrow} color="#c9a96e" />
-            <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
-              {C.founders.title}
-            </h2>
+export const FoundersSection: React.FC = () => {
+  const [activeFounder, setActiveFounder] = useState(0);
+  const [founderSwitched, setFounderSwitched] = useState(false);
+  const [founderExpanded, setFounderExpanded] = useState<Record<number, boolean>>({});
 
-            {/* Телефон и планшет: переключатель между основателями */}
-            <div role="tablist" className="lg:hidden mt-7 sm:mt-10 grid grid-cols-2 gap-1 rounded-[12px] bg-white/10 p-1">
-              {FOUNDERS.map((f, i) => (
-                <button
-                  key={f.name}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFounder === i}
-                  onClick={() => {
-                    setActiveFounder(i);
-                    setFounderSwitched(true);
-                  }}
-                  className={`rounded-[8px] px-2 py-2.5 text-[13px] font-semibold leading-[1.2] whitespace-nowrap transition-colors cursor-pointer ${
-                    activeFounder === i ? 'bg-white text-[#020201]' : 'text-white/75'
-                  }`}
-                >
-                  {f.name}
-                </button>
-              ))}
-            </div>
+  return (
+    <section id="osnovateli" className="bg-[#3c3836] py-12 sm:py-[72px] lg:py-[100px] scroll-mt-20">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
+        <div className="max-w-[1240px] mx-auto">
+          <Eyebrow line={ASSETS.lineFounders} label={C.founders.eyebrow} color="#c9a96e" />
+          <h2 className="mt-4 font-headline text-white text-[30px] sm:text-[36px] lg:text-[40px] font-medium leading-[1.1]">
+            {C.founders.title}
+          </h2>
 
-            <div className="mt-3 sm:mt-4 lg:mt-[56px] grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {FOUNDERS.map((f, fi) => (
-                <article
-                  key={f.name}
-                  className={`rounded-[16px] bg-white p-6 sm:p-9 lg:p-10 flex-col ${activeFounder === fi ? 'flex' : 'hidden lg:flex'} ${founderSwitched && activeFounder === fi ? 'lm-pop-in' : ''}`}
-                >
-                  <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-6">
-                    <div className="max-w-[330px]">
-                      <h3 className="font-headline text-[#020201] text-[24px] font-semibold leading-[1.33]">{f.name}</h3>
-                      <div className="mt-1.5 text-[#8c4503] text-[12px] tracking-[0.3px] uppercase leading-[1.33]">{f.role}</div>
-                      <p className="mt-5 text-[#020201] text-[13px] leading-[1.5]">{f.bio}</p>
-                      <div className="mt-5">
-                        <SocialButton social={f.social} />
-                      </div>
-                    </div>
-                    <div className="w-[112px] h-[126px] sm:w-[167px] sm:h-[187px] rounded-[16px] overflow-hidden shrink-0 bg-[#eee6d7]">
-                      <img src={f.photo} alt={f.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+          {/* Телефон и планшет: переключатель между основателями */}
+          <div role="tablist" className="lg:hidden mt-7 sm:mt-10 grid grid-cols-2 gap-1 rounded-[12px] bg-white/10 p-1">
+            {FOUNDERS.map((f, i) => (
+              <button
+                key={f.name}
+                type="button"
+                role="tab"
+                aria-selected={activeFounder === i}
+                onClick={() => {
+                  setActiveFounder(i);
+                  setFounderSwitched(true);
+                }}
+                className={`rounded-[8px] px-2 py-2.5 text-[13px] font-semibold leading-[1.2] whitespace-nowrap transition-colors cursor-pointer ${
+                  activeFounder === i ? 'bg-white text-[#020201]' : 'text-white/75'
+                }`}
+              >
+                {f.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-3 sm:mt-4 lg:mt-[56px] grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {FOUNDERS.map((f, fi) => (
+              <article
+                key={f.name}
+                className={`rounded-[16px] bg-white p-6 sm:p-9 lg:p-10 flex-col ${activeFounder === fi ? 'flex' : 'hidden lg:flex'} ${founderSwitched && activeFounder === fi ? 'lm-pop-in' : ''}`}
+              >
+                <div className="flex flex-col-reverse sm:flex-row items-start justify-between gap-6">
+                  <div className="max-w-[330px]">
+                    <h3 className="font-headline text-[#020201] text-[24px] font-semibold leading-[1.33]">{f.name}</h3>
+                    <div className="mt-1.5 text-[#8c4503] text-[12px] tracking-[0.3px] uppercase leading-[1.33]">{f.role}</div>
+                    <p className="mt-5 text-[#020201] text-[13px] leading-[1.5]">{f.bio}</p>
+                    <div className="mt-5">
+                      <SocialButton social={f.social} />
                     </div>
                   </div>
+                  <div className="w-[112px] h-[126px] sm:w-[167px] sm:h-[187px] rounded-[16px] overflow-hidden shrink-0 bg-[#eee6d7]">
+                    <img src={f.photo} alt={f.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
+                  </div>
+                </div>
 
-                  <img src={ASSETS.founderDivider} alt="" className="mt-6 mb-5 w-full h-[1px] object-cover" />
-                  <ul className="space-y-1.5 text-[#020201]/55 text-[13px] leading-[1.54]">
-                    {f.highlights.map((h, hi) => (
-                      <li
-                        key={h}
-                        className={`items-start gap-2 ${!founderExpanded[fi] && hi >= FOUNDER_HIGHLIGHTS_MOBILE ? 'hidden lg:flex' : 'flex'} ${founderExpanded[fi] && hi >= FOUNDER_HIGHLIGHTS_MOBILE ? 'lm-pop-in' : ''}`}
-                        style={founderExpanded[fi] ? { animationDelay: `${(hi - FOUNDER_HIGHLIGHTS_MOBILE) * 60}ms` } : undefined}
-                      >
-                        <span className="mt-[7px] w-1 h-1 rounded-full bg-[#020201]/50 shrink-0" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {!founderExpanded[fi] && f.highlights.length > FOUNDER_HIGHLIGHTS_MOBILE && (
-                    <button
-                      type="button"
-                      onClick={() => setFounderExpanded((prev) => ({ ...prev, [fi]: true }))}
-                      className="lg:hidden mt-1 min-h-[44px] self-start inline-flex items-center gap-1 text-[#8c4503] text-[13px] font-semibold cursor-pointer"
+                <img src={ASSETS.founderDivider} alt="" className="mt-6 mb-5 w-full h-[1px] object-cover" />
+                <ul className="space-y-1.5 text-[#020201]/55 text-[13px] leading-[1.54]">
+                  {f.highlights.map((h, hi) => (
+                    <li
+                      key={h}
+                      className={`items-start gap-2 ${!founderExpanded[fi] && hi >= FOUNDER_HIGHLIGHTS_MOBILE ? 'hidden lg:flex' : 'flex'} ${founderExpanded[fi] && hi >= FOUNDER_HIGHLIGHTS_MOBILE ? 'lm-pop-in' : ''}`}
+                      style={founderExpanded[fi] ? { animationDelay: `${(hi - FOUNDER_HIGHLIGHTS_MOBILE) * 60}ms` } : undefined}
                     >
-                      Ещё {f.highlights.length - FOUNDER_HIGHLIGHTS_MOBILE}
-                      <ChevronDown className="w-4 h-4" />
-                    </button>
-                  )}
-                </article>
-              ))}
-            </div>
+                      <span className="mt-[7px] w-1 h-1 rounded-full bg-[#020201]/50 shrink-0" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+                {!founderExpanded[fi] && f.highlights.length > FOUNDER_HIGHLIGHTS_MOBILE && (
+                  <button
+                    type="button"
+                    onClick={() => setFounderExpanded((prev) => ({ ...prev, [fi]: true }))}
+                    className="lg:hidden mt-1 min-h-[44px] self-start inline-flex items-center gap-1 text-[#8c4503] text-[13px] font-semibold cursor-pointer"
+                  >
+                    Ещё {f.highlights.length - FOUNDER_HIGHLIGHTS_MOBILE}
+                    <ChevronDown className="w-4 h-4" />
+                  </button>
+                )}
+              </article>
+            ))}
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };

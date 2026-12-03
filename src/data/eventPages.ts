@@ -1,5 +1,5 @@
 // Отдельные страницы событий (/ledin-clinic, /branch, /bud-zdorov и новые).
-// Данные — в src/content/content.json → eventPages, правятся в админке: раздел «Страницы мероприятий».
+// Данные страниц мероприятий хранятся в src/content/content.json (eventPages).
 // При registration: 'open' на странице появляется форма, ответы приходят в Telegram.
 import { C, img } from '../content/store';
 

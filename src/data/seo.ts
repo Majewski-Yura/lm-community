@@ -7,7 +7,7 @@ import { CONFERENCE_2025_SLUG } from './subpages';
 import { C } from '../content/store';
 import { BLOG_POSTS, BLOG_SLUG } from './blog';
 
-/** Адрес сайта для canonical, og:url и sitemap.xml (задаётся в админке, без слеша на конце). */
+/** Адрес сайта для canonical, og:url и sitemap.xml (без слеша на конце). */
 export const SITE_URL = C.seo.siteUrl.replace(/\/+$/, '');
 export const SITE_NAME = 'Люди Медицины';
 export const OG_IMAGE = /^https?:/.test(C.seo.ogImage) ? C.seo.ogImage : `${SITE_URL}${C.seo.ogImage}`;

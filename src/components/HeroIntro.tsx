@@ -51,7 +51,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
             src={ASSETS.heroCrowdPhoto}
             alt={C.hero.photoAlt}
             fetchPriority="high"
-            className="lm-hero-zoom absolute inset-0 w-full h-full object-cover object-[38%_center] sm:object-center filter brightness-[1.12] saturate-[1.08]"
+            className="lm-hero-zoom absolute inset-0 w-full h-full object-cover object-[60%_center] sm:object-[center_40%] filter brightness-[1.12] saturate-[1.08]"
           />
           <div
             aria-hidden="true"
@@ -100,7 +100,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
         className="relative bg-[#020201] pt-6 pb-12 sm:pb-[72px] lg:pb-[100px] scroll-mt-20 overflow-hidden"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-5">
-          <div className="max-w-[1120px] mx-auto">
+          <div className="max-w-[1240px] mx-auto">
             <div className="mb-8">
               <Eyebrow line={ASSETS.lineSand} label={C.video.eyebrow} color="#dec69a" />
               <h2 className="mt-3 font-headline text-white text-[26px] sm:text-[34px] lg:text-[38px] font-medium leading-[1.2]">
@@ -123,22 +123,8 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
                   />
                 </div>
               ) : (
-                <div className="relative w-full sm:min-h-[440px] lg:min-h-[520px] flex flex-col p-6 pt-0 sm:p-10 lg:p-12">
-                  {/* Decorative Background Artwork / Portrait */}
-                  <img
-                    src={ASSETS.videoPoster}
-                    alt="Людмила Морозова"
-                    loading="lazy"
-                    decoding="async"
-                    className="pointer-events-none select-none relative self-center h-[300px] max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)] sm:absolute sm:self-auto sm:bottom-0 sm:right-[5%] sm:h-[92%] lg:h-[98%] w-auto object-contain object-bottom brightness-[1.12] saturate-[1.1] transition-transform duration-700 hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="hidden sm:block absolute inset-0 bg-gradient-to-r from-[#020201] from-30% via-[#020201]/50 via-50% to-transparent to-65% pointer-events-none"
-                  />
-
-                  {/* Цитата, подпись и одна кнопка — без служебных плашек */}
-                  <div className="relative z-10 max-w-[540px] -mt-10 sm:mt-auto sm:mb-auto">
+                <div className="grid gap-6 px-6 pt-6 sm:min-h-[440px] sm:grid-cols-[minmax(0,min(54%,540px))_minmax(0,1fr)] sm:items-center sm:gap-10 sm:px-10 sm:pt-0 lg:min-h-[520px] lg:gap-12 lg:px-12">
+                  <div className="max-w-[540px] sm:py-10 lg:py-12">
                     <p className="font-headline text-white text-[24px] sm:text-[30px] lg:text-[34px] font-medium leading-[1.25]">
                       {C.video.quote}
                     </p>
@@ -153,7 +139,7 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
                       type="button"
                       data-lm="video-play"
                       onClick={handleTogglePlay}
-                      className="group mt-9 inline-flex items-center gap-3 rounded-[4px] bg-[#f9cd60] hover:bg-white text-[#020201] px-7 py-3.5 font-bold text-[13px] tracking-[1px] uppercase transition-all duration-200 cursor-pointer shadow-lg"
+                      className="group mt-9 inline-flex items-center gap-3 rounded-[4px] bg-[#f9cd60] hover:bg-white text-[#020201] px-4 py-3.5 font-bold text-[12px] sm:px-7 sm:text-[13px] tracking-[1px] uppercase transition-all duration-200 cursor-pointer shadow-lg"
                     >
                       <span className="w-7 h-7 rounded-full bg-[#020201] text-[#f9cd60] flex items-center justify-center transition-transform group-hover:scale-110">
                         <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
@@ -162,6 +148,16 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
                       {C.video.duration && <span className="font-medium normal-case tracking-normal text-[#020201]/60">{C.video.duration}</span>}
                     </button>
                   </div>
+
+                  <img
+                    src={ASSETS.videoPoster}
+                    alt="Людмила Морозова"
+                    width={715}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="mx-auto h-auto w-full max-w-[300px] self-end sm:max-w-[430px]"
+                  />
                 </div>
               )}
             </div>
@@ -206,16 +202,13 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
 
               {/* Stress & Solution White Card */}
               <div className="lg:col-span-7 rounded-[16px] bg-white p-7 sm:p-10 flex flex-col justify-center">
-                <p className="font-headline text-[#020201] text-[22px] sm:text-[26px] font-medium leading-[1.3]">
-                  {C.who.cardTitle}
-                </p>
-                <p className="mt-5 text-[#3c3836] text-[15px] leading-[1.63]">
+                <p className="font-headline text-[#020201] text-[18px] sm:text-[22px] font-medium leading-[1.45]">
                   {C.who.cardText}
                 </p>
-                <p className="mt-4 text-[#020201] text-[15px] font-medium leading-[1.63] border-l-2 border-[#d28802] pl-4">
+                <p className="mt-5 text-[#3c3836] text-[15px] leading-[1.63]">
                   {C.who.cardAccent}
                 </p>
-                <JoinButton href={JOIN_URL} external variant="dark" label="Стать Человеком медицины" className="mt-8 self-stretch sm:self-start min-w-0! sm:min-w-[270px]! px-6!" />
+                <JoinButton href={JOIN_URL} external variant="dark" label="Стать Человеком медицины" className="mt-8 self-stretch sm:self-start min-w-0! sm:min-w-[270px]! px-6!" />
               </div>
             </div>
           </div>

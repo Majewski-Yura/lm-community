@@ -15,12 +15,9 @@ import { useOrphanFix } from './lib/orphans';
 import { BLOG_SLUG, findBlogPost } from './data/blog';
 import { BlogListPage, BlogPostPage } from './components/BlogSections';
 import { BASE } from './lib/base';
-import { IS_PRERENDER } from './content/store';
-import { ASSETS } from './data/siteContent';
 
 function resolveInitialPageSlug(): string | null {
   if (typeof window === 'undefined') return null;
-  if (IS_PRERENDER) return window.__LM_PAGE__ ?? null;
   const segments = window.location.pathname
     .split('/')
     .filter((part) => part && part !== 'index.html');
@@ -55,33 +52,6 @@ export function App({ initialPageSlug }: AppProps) {
   }, [pageSlug]);
 
   useOrphanFix([pageSlug]);
-
-  // Снимок для публикации из админки: готовый HTML страницы, теги <head> и файлы для поисковиков
-  useEffect(() => {
-    if (!IS_PRERENDER) return;
-    let cancelled = false;
-    (async () => {
-      await document.fonts?.ready;
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-      const seo = await import('./lib/seoFiles');
-      if (cancelled) return;
-      const page = pageMetaFor(pageSlug);
-      window.__LM_SNAPSHOT__ = {
-        slug: pageSlug,
-        head: seo.headTags(page),
-        html: document.getElementById('root')?.innerHTML ?? '',
-        heroPreload: ASSETS.heroCrowdPhoto,
-        pages: pageSlug === null ? seo.PAGES.map((p) => ({ slug: p.slug, file: seo.pageFile(p) })) : undefined,
-        files:
-          pageSlug === null
-            ? { 'sitemap.xml': seo.sitemapXml(), 'robots.txt': seo.robotsTxt(), 'llms.txt': seo.llmsTxt(), 'llms-full.txt': seo.llmsFullTxt() }
-            : undefined,
-      };
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [pageSlug]);
 
   useEffect(() => {
     const onPopState = () => setPageSlug(resolveInitialPageSlug());
@@ -172,7 +142,7 @@ export function App({ initialPageSlug }: AppProps) {
         <HomePage onNavigateAnchor={handleNavigateAnchor} onOpenLegal={handleOpenLegal} />
       )}
 
-      {!IS_PRERENDER && <CookieBanner onOpenLegal={handleOpenLegal} />}
+      <CookieBanner onOpenLegal={handleOpenLegal} />
     </div>
   );
 }

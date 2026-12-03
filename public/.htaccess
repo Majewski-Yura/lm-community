@@ -12,8 +12,8 @@ DirectoryIndex index.html
   # Формы сайта шлют ответы на /api/form
   RewriteRule ^api/form/?$ api/form.php [L]
 
-  # Админка
-  RewriteRule ^admin/?$ admin/index.html [L]
+  # Закрываем прежние адреса при обновлении уже развёрнутого сайта
+  RewriteRule ^(?:admin(?:/|$)|api/(?:admin|preview)\.php$) - [R=404,L]
 
   # Старые адреса Tilda (301 — постоянный переезд)
   RewriteRule ^page93041346\.html$ /home [R=301,L]
@@ -30,7 +30,7 @@ DirectoryIndex index.html
   # Остальные несуществующие адреса — главная (сайт сам покажет нужный раздел)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !^/(api|admin|uploads|assets|images|fonts)/
+  RewriteCond %{REQUEST_URI} !^/(api|assets|images|fonts)/
   RewriteRule . /index.html [L]
 </IfModule>
 

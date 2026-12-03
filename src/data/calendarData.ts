@@ -8,6 +8,7 @@ export const PLACE_META: Record<Place, { label: string; color: string; text: str
 
 export type EventFormat =
   | 'efir'
+  | 'meeting'
   | 'praktikum'
   | 'mastermind'
   | 'brunch'
@@ -22,6 +23,10 @@ export const FORMAT_META: Record<EventFormat, { label: string; about: string }> 
     label: 'Прямой эфир',
     about:
       'Реальный опыт и\u00A0рабочие инструменты для\u00A0развития вас, команды или\u00A0клиники. Запись появится в\u00A0базе знаний\u00A0ZenClass.',
+  },
+  meeting: {
+    label: 'Онлайн-встреча',
+    about: 'Встреча с коллегами из сообщества в онлайн-формате.',
   },
   praktikum: {
     label: 'Практикум',
@@ -68,6 +73,7 @@ export interface CalendarEvent {
   /** Время или интервал, например '19:00' или '11:30 – 15:00'. Не указывайте, если времени нет. */
   time?: string;
   title: string;
+  shortTitle?: string;
   format: EventFormat;
   place: Place;
   /** Спикеры. Должность подтягивается из списков экспертов и участников на сайте. */
@@ -82,7 +88,7 @@ export interface CalendarEvent {
   highlight?: boolean;
 }
 
-/** Спикеры не из списков экспертов и участников: фото и описание задаются в админке. */
+/** Фото и описания приглашённых спикеров. */
 export const GUEST_SPEAKERS: Record<string, { photo?: string; about?: string }> = Object.fromEntries(
   C.calendar.guestSpeakers.map((g) => [g.name, { photo: img(g.photo), about: g.about || undefined }]),
 );
@@ -102,6 +108,7 @@ export const CALENDAR_EVENTS: CalendarEvent[] = C.calendar.events
     day: e.day,
     time: e.time || undefined,
     title: e.title,
+    shortTitle: e.shortTitle || undefined,
     format: FORMATS.includes(e.format as EventFormat) ? (e.format as EventFormat) : 'efir',
     place: e.place === 'offline' ? 'offline' : 'online',
     speakers: e.speakers.filter(Boolean),
