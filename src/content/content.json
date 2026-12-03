@@ -76,11 +76,6 @@
     "lead": "Люди, которые каждый день принимают решения в медицине, управлении и развитии клиник",
     "items": [
       {
-        "name": "Дина Лямина",
-        "position": "CEO Medical On Group, г. Красноярск",
-        "photo": "/images/avatars/dina-lyamina.webp"
-      },
-      {
         "name": "Юлия Легкая",
         "position": "Совладелец и исполнительный директор сети «КволитиМед», г. Екатеринбург",
         "photo": "/images/avatars/yuliya-legkaya.webp"
@@ -96,11 +91,6 @@
         "photo": "/images/avatars/ayshat-bakhulova.webp"
       },
       {
-        "name": "Татьяна Фридман",
-        "position": "CEO сети клиник «Практик», г. Пермь",
-        "photo": "/images/avatars/tatyana-fridman.webp"
-      },
-      {
         "name": "Ольга Быстрова",
         "position": "Руководитель отдела обучения и развития сотрудников РИО-стом, врач стоматолог-терапевт, г. Москва",
         "photo": "/images/avatars/olga-bystrova.webp"
@@ -109,11 +99,6 @@
         "name": "Светлана Идрисова",
         "position": "Управляет сетью клиник «Небо», г. Ижевск",
         "photo": "/images/avatars/svetlana-idrisova.webp"
-      },
-      {
-        "name": "Елена Звонарева",
-        "position": "CEO сети клиник «ЛидерМед», г. Рыбинск",
-        "photo": "/images/avatars/elena-zvonareva.webp"
       },
       {
         "name": "Нелли Багдалова",
@@ -136,24 +121,9 @@
         "photo": "/images/avatars/olga-zagorodnikova.webp"
       },
       {
-        "name": "Анна Исаева",
-        "position": "Директор и главврач сети «Детский доктор»",
-        "photo": "/images/avatars/anna-isaeva.webp"
-      },
-      {
         "name": "Елена Пустовет",
         "position": "Сооснователь сети клиник доказательной педиатрии «ПЛЮС», г. Ростов-на-Дону",
         "photo": "/images/avatars/elena-pustovet.webp"
-      },
-      {
-        "name": "Елена Кузнецова",
-        "position": "Управляющая клиникой реабилитации «Тое-клиника», Москва",
-        "photo": ""
-      },
-      {
-        "name": "Надежда Третьякова",
-        "position": "Главный врач, основательница и руководитель офтальмологической клиники «Фокус», г. Ижевск",
-        "photo": "/images/avatars/nadezhda-tretyakova.webp"
       },
       {
         "name": "Екатерина Мирзоян",
@@ -166,14 +136,19 @@
         "photo": "/images/avatars/irina-orlova.webp"
       },
       {
-        "name": "Маргарита Локтева",
-        "position": "Сооснователь клиники «Дом стоматологии», директор по развитию, г. Москва",
-        "photo": "/images/avatars/margarita-lokteva.webp"
+        "name": "Вадим Сигутин",
+        "position": "Соучредитель и исполнительный директор Института репродуктивной медицины REMEDI",
+        "photo": "/images/avatars/vadim-sigutin.webp"
       },
       {
-        "name": "Вадим Сигутин",
-        "position": "Исполнительный директор, соучредитель клиники REMEDI (Институт репродуктивной медицины).",
-        "photo": "/images/avatars/vadim-sigutin.webp"
+        "name": "Эдуард Липелис",
+        "position": "Сооснователь клиники эстетической медицины update.clinic",
+        "photo": "/images/avatars/eduard-lipelis.webp"
+      },
+      {
+        "name": "Михаил Ветренко",
+        "position": "Директор по операционному маркетингу в ГК «Медскан»",
+        "photo": "/images/avatars/mikhail-vetrenko.webp"
       }
     ]
   },
@@ -653,6 +628,10 @@
       {
         "src": "/images/gallery-meeting-5.webp",
         "thumb": "/images/gallery-meeting-5-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-clinic-tour.webp",
+        "thumb": "/images/gallery-clinic-tour-thumb.webp"
       }
     ]
   },

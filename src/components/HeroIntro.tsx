@@ -186,13 +186,13 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({ onNavigateAnchor }) => {
                   return (
                   <div
                     key={role + i}
-                    className="rounded-[16px] p-4 min-[400px]:p-5 sm:p-6 min-h-[120px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+                    className="rounded-[16px] px-3 py-4 min-[380px]:px-4 min-[440px]:p-5 sm:p-6 lg:px-4 xl:px-6 min-h-[120px] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
                     style={{ backgroundColor: ['#eee6d7', '#dec69a', '#dec69a', '#f9cd60'][i % 4] }}
                   >
                     <span className="w-11 h-11 rounded-[12px] bg-[#020201]/[0.07] flex items-center justify-center">
                       <SiteIcon name={icon} fallback="stethoscope" className="w-[22px] h-[22px] text-[#020201]/80" />
                     </span>
-                    <span className="mt-4 font-headline text-[#020201] text-[15px] min-[360px]:text-[16px] min-[400px]:text-[18px] sm:text-[20px] font-semibold leading-[1.2] break-words">
+                    <span className="mt-4 font-headline text-[#020201] text-[clamp(13px,4vw,16px)] min-[440px]:text-[18px] sm:text-[20px] font-semibold leading-[1.2]">
                       {role}
                     </span>
                   </div>
