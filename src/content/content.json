@@ -76,14 +76,29 @@
     "lead": "Люди, которые каждый день принимают решения в медицине, управлении и развитии клиник",
     "items": [
       {
+        "name": "Вадим Сигутин",
+        "position": "Соучредитель и исполнительный директор Института репродуктивной медицины REMEDI",
+        "photo": "/images/avatars/vadim-sigutin.webp"
+      },
+      {
         "name": "Юлия Легкая",
         "position": "Совладелец и исполнительный директор сети «КволитиМед», г. Екатеринбург",
         "photo": "/images/avatars/yuliya-legkaya.webp"
       },
       {
+        "name": "Эдуард Липелис",
+        "position": "Сооснователь клиники эстетической медицины update.clinic",
+        "photo": "/images/avatars/eduard-lipelis.webp"
+      },
+      {
         "name": "Александра Царяпкина",
         "position": "Управляющий LA DENTAL soul, г. Москва",
         "photo": "/images/avatars/aleksandra-tsaryapkina.webp"
+      },
+      {
+        "name": "Михаил Ветренко",
+        "position": "Директор по операционному маркетингу в ГК «Медскан»",
+        "photo": "/images/avatars/mikhail-vetrenko.webp"
       },
       {
         "name": "Айшат Бахулова",
@@ -134,21 +149,6 @@
         "name": "Ирина Орлова",
         "position": "Главврач клиники «Семейный доктор», г. Новый Уренгой",
         "photo": "/images/avatars/irina-orlova.webp"
-      },
-      {
-        "name": "Вадим Сигутин",
-        "position": "Соучредитель и исполнительный директор Института репродуктивной медицины REMEDI",
-        "photo": "/images/avatars/vadim-sigutin.webp"
-      },
-      {
-        "name": "Эдуард Липелис",
-        "position": "Сооснователь клиники эстетической медицины update.clinic",
-        "photo": "/images/avatars/eduard-lipelis.webp"
-      },
-      {
-        "name": "Михаил Ветренко",
-        "position": "Директор по операционному маркетингу в ГК «Медскан»",
-        "photo": "/images/avatars/mikhail-vetrenko.webp"
       }
     ]
   },
