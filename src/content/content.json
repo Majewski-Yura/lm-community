@@ -574,6 +574,10 @@
   "gallery": {
     "photos": [
       {
+        "src": "/images/gallery-conference-portrait.webp",
+        "thumb": "/images/gallery-conference-portrait-thumb.webp"
+      },
+      {
         "src": "/images/gallery-2.webp",
         "thumb": "/images/gallery-2-thumb.webp"
       },
@@ -582,56 +586,80 @@
         "thumb": "/images/gallery-3-thumb.webp"
       },
       {
-        "src": "/images/gallery-4.webp",
-        "thumb": "/images/gallery-4-thumb.webp"
-      },
-      {
         "src": "/images/gallery-6.webp",
         "thumb": "/images/gallery-6-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-conference-guests.webp",
+        "thumb": "/images/gallery-conference-guests-thumb.webp"
       },
       {
         "src": "/images/gallery-7.webp",
         "thumb": "/images/gallery-7-thumb.webp"
       },
       {
-        "src": "/images/gallery-8.webp",
-        "thumb": "/images/gallery-8-thumb.webp"
+        "src": "/images/gallery-conference-group.webp",
+        "thumb": "/images/gallery-conference-group-thumb.webp"
       },
       {
         "src": "/images/gallery-9.webp",
         "thumb": "/images/gallery-9-thumb.webp"
       },
       {
-        "src": "/images/gallery-10.webp",
-        "thumb": "/images/gallery-10-thumb.webp"
+        "src": "/images/gallery-4.webp",
+        "thumb": "/images/gallery-4-thumb.webp"
       },
       {
-        "src": "/images/gallery-community-new.webp",
-        "thumb": "/images/gallery-community-new-thumb.webp"
+        "src": "/images/gallery-8.webp",
+        "thumb": "/images/gallery-8-thumb.webp"
       },
       {
-        "src": "/images/gallery-meeting-1.webp",
-        "thumb": "/images/gallery-meeting-1-thumb.webp"
+        "src": "/images/gallery-conference-merch.webp",
+        "thumb": "/images/gallery-conference-merch-thumb.webp"
       },
       {
         "src": "/images/gallery-meeting-2.webp",
         "thumb": "/images/gallery-meeting-2-thumb.webp"
       },
       {
-        "src": "/images/gallery-meeting-3.webp",
-        "thumb": "/images/gallery-meeting-3-thumb.webp"
+        "src": "/images/gallery-conference-red-wall.webp",
+        "thumb": "/images/gallery-conference-red-wall-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-10.webp",
+        "thumb": "/images/gallery-10-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-meeting-1.webp",
+        "thumb": "/images/gallery-meeting-1-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-community-new.webp",
+        "thumb": "/images/gallery-community-new-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-conference-table.webp",
+        "thumb": "/images/gallery-conference-table-thumb.webp"
       },
       {
         "src": "/images/gallery-meeting-4.webp",
         "thumb": "/images/gallery-meeting-4-thumb.webp"
       },
       {
-        "src": "/images/gallery-meeting-5.webp",
-        "thumb": "/images/gallery-meeting-5-thumb.webp"
+        "src": "/images/gallery-meeting-discussion.webp",
+        "thumb": "/images/gallery-meeting-discussion-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-meeting-3.webp",
+        "thumb": "/images/gallery-meeting-3-thumb.webp"
       },
       {
         "src": "/images/gallery-clinic-tour.webp",
         "thumb": "/images/gallery-clinic-tour-thumb.webp"
+      },
+      {
+        "src": "/images/gallery-meeting-5.webp",
+        "thumb": "/images/gallery-meeting-5-thumb.webp"
       }
     ]
   },

@@ -185,7 +185,7 @@ export const MobileSwiper: React.FC<MobileSwiperProps> = ({ className = '', tone
         {children}
       </div>
       {count > 1 && (
-        <div className="sm:hidden mt-3 flex justify-center">
+        <div className="sm:hidden mt-3 flex flex-wrap justify-center">
           {Array.from({ length: count }, (_, i) => (
             <button
               key={i}

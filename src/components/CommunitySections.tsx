@@ -159,6 +159,9 @@ export const CommunitySections: React.FC = () => (
 
 export const GallerySection: React.FC = () => {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const remainder = GALLERY_PHOTOS.length % 3;
+  // Последние четыре фото образуют два ряда, если в ряду иначе остался бы один кадр.
+  const widePhotos = remainder === 1 ? 4 : remainder;
 
   useEffect(() => {
     if (lightboxIdx === null) return;
@@ -176,14 +179,14 @@ export const GallerySection: React.FC = () => {
     <>
       {/* ФОТОГАЛЕРЕЯ */}
       <section id="galereya" aria-label="Фотогалерея встреч сообщества" className="bg-[#eee6d7] py-10 sm:py-0 scroll-mt-20">
-        <MobileSwiper bleed={false} className="w-full sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-0 sm:px-0 [&>*]:rounded-[12px] sm:[&>*]:rounded-none">
+        <MobileSwiper bleed={false} className="w-full sm:grid sm:grid-cols-2 lg:grid-cols-6 sm:gap-0 sm:px-0 [&>*]:rounded-[12px] sm:[&>*]:rounded-none">
           {GALLERY_PHOTOS.map((photo, index) => (
             <button
               key={photo.full}
               type="button"
               data-lm-gallery={index}
               onClick={() => setLightboxIdx(index)}
-              className="group relative aspect-[4/3] overflow-hidden bg-[#3c3836] cursor-zoom-in block"
+              className={`group relative aspect-[4/3] overflow-hidden bg-[#3c3836] cursor-zoom-in block lg:only:col-span-6 ${index >= GALLERY_PHOTOS.length - widePhotos ? 'lg:col-span-3 lg:aspect-[8/5]' : 'lg:col-span-2'}`}
               aria-label={`Открыть фотографию ${index + 1}`}
             >
               <img
