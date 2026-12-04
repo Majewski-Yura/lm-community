@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -45,9 +46,24 @@ jobs:
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: './dist'
+
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          for attempt in {1..15}; do
+            sleep 3
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts[] | select(.expired | not) | .id' | grep -Fxq "$ARTIFACT_ID"; then
+              exit 0
+            fi
+          done
+          echo "::error::The uploaded Pages artifact is not visible for this run."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
